@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black Fog Archive / 黑雾档案 — Legal & Support</title>
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --card: #fffdf8;
+    --text: #1c1914;
+    --muted: #665d4f;
+    --accent: #9a6d28;
+    --accent-soft: rgba(154, 109, 40, 0.12);
+    --border: #e4dccb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0a08;
+      --card: #16120e;
+      --text: #f3eadb;
+      --muted: #a69882;
+      --accent: #d9b066;
+      --accent-soft: rgba(217, 176, 102, 0.14);
+      --border: #2c241b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 40px 16px 64px;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 32px 26px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .06);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  h1 { margin: 0 0 8px; font-size: 28px; }
+  p { color: var(--muted); font-size: 15px; margin: 0 0 22px; }
+  .links { display: grid; gap: 12px; }
+  .btn {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .btn span { color: var(--accent); font-size: 14px; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="badge">BLACK FOG ARCHIVE · 黑雾档案</div>
+    <h1>黑雾档案 · 官方文档与隐私政策</h1>
+    <p>互动漫画 · 硬核破案解谜 — 官方隐私政策与技术支持中心（支持 8 种语言）。</p>
+    <div class="links">
+      <a class="btn" href="privacy.html">隐私政策 / Privacy Policy <span>查看 →</span></a>
+      <a class="btn" href="support.html">技术支持与常见问题 / Support & FAQ <span>查看 →</span></a>
+      <a class="btn" href="mailto:lee-l@qq.com">联系开发者 / Contact Developer <span>lee-l@qq.com</span></a>
+    </div>
+  </div>
+  <footer>© 2026 Black Fog Archive Studio (hileel)</footer>
+</div>
+</body>
+</html>

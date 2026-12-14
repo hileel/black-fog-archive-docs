@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support — Black Fog Archive / 黑雾档案</title>
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --card: #fffdf8;
+    --text: #1c1914;
+    --muted: #665d4f;
+    --accent: #9a6d28;
+    --accent-soft: rgba(154, 109, 40, 0.12);
+    --border: #e4dccb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0a08;
+      --card: #16120e;
+      --text: #f3eadb;
+      --muted: #a69882;
+      --accent: #d9b066;
+      --accent-soft: rgba(217, 176, 102, 0.14);
+      --border: #2c241b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans", "Noto Sans", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    padding: 28px 16px 64px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  .langs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .langs button {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .langs button:hover { border-color: var(--accent); }
+  .langs button.active {
+    background: var(--accent);
+    color: #120e0a;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px 26px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .06);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 { margin: 0 0 6px; font-size: 27px; letter-spacing: 0.3px; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+  h2 { font-size: 17px; margin: 24px 0 8px; color: var(--accent); }
+  p { font-size: 15px; margin: 0 0 10px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="langs" id="langBar">
+    <button data-lang="zh-Hans">简体中文</button>
+    <button data-lang="en">English</button>
+    <button data-lang="zh-Hant">繁體中文</button>
+    <button data-lang="ja">日本語</button>
+    <button data-lang="ko">한국어</button>
+    <button data-lang="fr">Français</button>
+    <button data-lang="de">Deutsch</button>
+    <button data-lang="es">Español</button>
+  </div>
+  <div class="card" id="content"></div>
+  <footer>
+    <a href="privacy.html">Privacy Policy / 隐私政策</a> ·
+    © 2026 Black Fog Archive Studio (hileel)
+  </footer>
+</div>
+<script>
+const COPY = {
+  "zh-Hans": {
+    badge: "SUPPORT · 技术支持",
+    title: "技术支持与常见问题",
+    meta: "黑雾档案（Black Fog Archive） · 互动漫画 · 硬核破案解谜",
+    sections: [
+      ["如何恢复已购买的卷宗？", "更换设备或重新安装后，请在应用内点击「设置 → 恢复购买」，使用同一 Apple 账户即可免费找回你之前买断的所有卷宗。"],
+      ["如何修改自定义探长姓名？", "你可以随时在首页点击右上角齿轮图标进入「设置 → 探长姓名」修改，新的姓名将自动同步到全季四册的对白与手记中。"],
+      ["如何切换语言或单独重置某一册案件？", "本应用支持 8 种语言（默认跟随系统），可在「设置 → 语言设置」中随时切换；如需重温某一宗悬案，可在「设置 → 重置案件」中单独重置任意一册，不影响其他卷宗进度。"],
+      ["推理墙为什么暂时锁定？", "为了保证硬核推理体验，每册的最终推理墙与拍案结案页需要你在前置实景勘查、暗房光学取证与机关破译中收集齐关键证物后才会正式启封。"],
+      ["联系开发者", "如遇任何问题、卡关反馈或合作建议，欢迎发送邮件至 <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a>，我们通常会在 24 小时内回复。"]
+    ]
+  },
+  "en": {
+    badge: "SUPPORT & FAQ",
+    title: "Support & FAQ",
+    meta: "Black Fog Archive · Interactive Comic · Mystery Deduction",
+    sections: [
+      ["How do I restore my purchased volumes?", "If you reinstall the app or switch devices, open Settings → Restore Purchases while signed into the same Apple Account to unlock all previously purchased volumes at no extra charge."],
+      ["How do I change my custom inspector name?", "Tap the gear icon on the bookshelf and open Settings → Inspector Name. Your chosen name updates dynamically across all four volumes, dialogues, and field notes."],
+      ["How do I switch languages or reset a case?", "Black Fog Archive supports 8 languages (following your device language by default) under Settings → Language. You can reset any individual volume under Settings → Reset Cases without affecting your other solved cases."],
+      ["Why is the Murder Board locked?", "To preserve fair-play deduction, each volume's Murder Board and final accusation unlock once you have gathered the required forensic evidence and solved the key interactive scenes in that case."],
+      ["Contact Support", "Need help or have feedback? Email us at <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a> — we typically reply within 24 hours."]
+    ]
+  },
+  "zh-Hant": {
+    badge: "SUPPORT · 技術支援",
+    title: "技術支援與常見問題",
+    meta: "黑霧檔案（Black Fog Archive） · 互動漫畫 · 硬核破案解謎",
+    sections: [
+      ["如何恢復已購買的卷宗？", "換機或重裝後，請於 App 內開啟「設定 → 恢復購買」，使用同一 Apple 帳號即可免費找回已購卷宗。"],
+      ["如何修改探長姓名或切換語言？", "點擊書架右上角設定圖示，即可於「探長姓名」與「語言設定」中即時調整；亦可在「重置案件」中單獨重置任一冊進度。"],
+      ["聯絡開發者", "如有任何問題或建議，歡迎寄信至 <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a>。"]
+    ]
+  },
+  "ja": {
+    badge: "SUPPORT · サポート",
+    title: "サポート・よくある質問",
+    meta: "黒霧ファイル（Black Fog Archive） · インタラクティブ推理コミック",
+    sections: [
+      ["購入済みの巻を復元するには？", "機種変更や再インストール後は、同じApple Accountでサインインした状態で「設定 → 購入を復元」をタップしてください。"],
+      ["警部名や言語の変更・個別リセット", "「設定」から警部名の変更、8言語の切り替え、各巻ごとの個別リセットがいつでも行えます。"],
+      ["お問い合わせ", "不具合報告やご意見は <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a> までご連絡ください。"]
+    ]
+  },
+  "ko": {
+    badge: "SUPPORT · 고객 지원",
+    title: "지원 및 자주 묻는 질문",
+    meta: "검은 안개 파일 (Black Fog Archive) · 인터랙티브 추리 만화",
+    sections: [
+      ["구매한 볼륨은 어떻게 복원하나요?", "기기를 변경하거나 재설치한 경우 동일한 Apple 계정으로 로그인한 뒤 '설정 → 구매 복원'을 눌러 복원할 수 있습니다."],
+      ["형사 이름, 언어 변경 및 개별 초기화", "'설정'에서 형사 이름 변경, 8개 언어 전환 및 각 볼륨의 개별 초기화를 언제든 이용할 수 있습니다."],
+      ["개발자 문의", "문의 사항은 <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a> 으로 보내주세요."]
+    ]
+  },
+  "fr": {
+    badge: "SUPPORT",
+    title: "Assistance & FAQ",
+    meta: "Black Fog Archive · Bande dessinée policière interactive",
+    sections: [
+      ["Comment restaurer mes achats ?", "Ouvrez Réglages → Restaurer les achats avec le même compte Apple pour récupérer tous vos volumes achetés."],
+      ["Personnalisation et langues", "Changez votre nom d'inspecteur, la langue (8 langues disponibles) ou réinitialisez un volume individuel depuis Réglages."],
+      ["Contact", "Besoin d'aide ? Écrivez-nous à <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a>."]
+    ]
+  },
+  "de": {
+    badge: "SUPPORT",
+    title: "Support & FAQ",
+    meta: "Black Fog Archive · Interaktiver Krimi-Comic",
+    sections: [
+      ["Wie stelle ich Käufe wieder her?", "Öffnen Sie Einstellungen → Käufe wiederherstellen mit demselben Apple-Account."],
+      ["Sprache, Name & Fall zurücksetzen", "In den Einstellungen können Sie jederzeit Ihren Ermittlernamen ändern, zwischen 8 Sprachen wechseln oder einzelne Bände zurücksetzen."],
+      ["Kontakt", "Fragen oder Feedback? Schreiben Sie an <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a>."]
+    ]
+  },
+  "es": {
+    badge: "SOPORTE",
+    title: "Soporte y preguntas frecuentes",
+    meta: "Black Fog Archive · Cómic interactivo de misterio",
+    sections: [
+      ["¿Cómo restaurar mis compras?", "Abre Ajustes → Restaurar compras con la misma cuenta de Apple para recuperar tus volúmenes desbloqueados."],
+      ["Idioma, nombre y reinicio de casos", "Desde Ajustes puedes cambiar tu nombre de inspector, elegir entre 8 idiomas o reiniciar cualquier volumen por separado."],
+      ["Contacto", "¿Necesitas ayuda? Escríbenos a <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a>."]
+    ]
+  }
+};
+
+function detectLang() {
+  const params = new URLSearchParams(location.search);
+  const q = params.get("lang");
+  if (q && COPY[q]) return q;
+  const nav = (navigator.language || "en").toLowerCase();
+  if (nav.startsWith("zh")) {
+    return (nav.includes("tw") || nav.includes("hk") || nav.includes("hant")) ? "zh-Hant" : "zh-Hans";
+  }
+  if (nav.startsWith("ja")) return "ja";
+  if (nav.startsWith("ko")) return "ko";
+  if (nav.startsWith("fr")) return "fr";
+  if (nav.startsWith("de")) return "de";
+  if (nav.startsWith("es")) return "es";
+  return "en";
+}
+
+function render(lang) {
+  const data = COPY[lang] || COPY["en"];
+  document.documentElement.lang = lang;
+  const el = document.getElementById("content");
+  el.innerHTML =
+    `<div class="badge">${data.badge}</div>` +
+    `<h1>${data.title}</h1>` +
+    `<div class="meta">${data.meta}</div>` +
+    data.sections.map(([h, p]) => `<h2>${h}</h2><p>${p}</p>`).join("");
+  document.querySelectorAll("#langBar button").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === lang);
+  });
+}
+
+document.getElementById("langBar").addEventListener("click", e => {
+  if (e.target.dataset.lang) render(e.target.dataset.lang);
+});
+render(detectLang());
+</script>
+</body>
+</html>

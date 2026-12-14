@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Black Fog Archive / 黑雾档案</title>
+<style>
+  :root {
+    --bg: #f6f3ec;
+    --card: #fffdf8;
+    --text: #1c1914;
+    --muted: #665d4f;
+    --accent: #9a6d28;
+    --accent-soft: rgba(154, 109, 40, 0.12);
+    --border: #e4dccb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0a08;
+      --card: #16120e;
+      --text: #f3eadb;
+      --muted: #a69882;
+      --accent: #d9b066;
+      --accent-soft: rgba(217, 176, 102, 0.14);
+      --border: #2c241b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans", "Noto Sans", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    padding: 28px 16px 64px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  .langs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .langs button {
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .langs button:hover { border-color: var(--accent); }
+  .langs button.active {
+    background: var(--accent);
+    color: #120e0a;
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px 26px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .06);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  h1 { margin: 0 0 6px; font-size: 27px; letter-spacing: 0.3px; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 24px; }
+  h2 { font-size: 17px; margin: 24px 0 8px; color: var(--accent); }
+  p, li { font-size: 15px; margin: 0 0 10px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="langs" id="langBar">
+    <button data-lang="zh-Hans">简体中文</button>
+    <button data-lang="en">English</button>
+    <button data-lang="zh-Hant">繁體中文</button>
+    <button data-lang="ja">日本語</button>
+    <button data-lang="ko">한국어</button>
+    <button data-lang="fr">Français</button>
+    <button data-lang="de">Deutsch</button>
+    <button data-lang="es">Español</button>
+  </div>
+  <div class="card" id="content"></div>
+  <footer>
+    <a href="support.html">Support / 技术支持</a> ·
+    <a href="index.html">Home / 主页</a> ·
+    © 2026 Black Fog Archive Studio (hileel)
+  </footer>
+</div>
+<script>
+const COPY = {
+  "zh-Hans": {
+    badge: "PRIVACY POLICY · 隐私政策",
+    title: "隐私政策",
+    meta: "应用名称：黑雾档案（Black Fog Archive） · 生效与更新日期：2026年12月14日",
+    sections: [
+      ["1. 零个人数据收集承诺", "「黑雾档案（Black Fog Archive）」是一款离线优先的互动漫画破案解谜应用。我们不会收集、存储、出售，也不会向任何开发者服务器或第三方传输你的个人身份信息、游戏进度、设备标识符或使用分析数据。本应用无需注册或登录账号即可完整体验。"],
+      ["2. 仅限本机存储的数据", "你在应用内自定义的探长姓名、各册案卷探索进度、已收集的证物线索、机关破译状态、推理墙连线、结案评级、语言与音频偏好设置，均仅保存在你设备本地的 iOS 应用沙盒内。你可以随时在「设置 → 重置案件」中清空单个或全部案件进度；卸载应用后，所有本地数据将由 iOS 系统自动彻底删除。"],
+      ["3. 应用内购买（Apple StoreKit）", "本应用第一册永久免费，后续卷宗与第一季完整版提供可选的一次性买断制非消耗型内购（无自动续费订阅）。所有支付流程、账单信息与购买凭证均由 Apple 通过 App Store 与 StoreKit 2 独立安全处理，我们不会接触、收集或保存你的银行卡信息、账单地址或 Apple 账户凭据。更换设备或重装后，可在「设置 → 恢复购买」中通过同一 Apple 账户恢复已购内容。"],
+      ["4. 设备运动传感器（陀螺仪）", "应用仅在登录页与部分互动场景中使用 iOS CoreMotion 运动传感器实现实时的 2.5D 光影视差效果。所有传感器数据仅在本地内存中进行即时渲染计算，绝不会被记录、保存或上传至网络。"],
+      ["5. 无广告与无第三方追踪", "本应用不包含任何第三方广告 SDK、第三方统计分析 SDK 或跨应用追踪代码，也不会请求 IDFA 广告追踪权限。"],
+      ["6. 儿童隐私保护", "由于本应用不收集任何形式的个人数据，我们同样不会有意收集来自任何儿童的个人信息。"],
+      ["7. 隐私政策更新", "如果未来版本因新增功能而需要调整隐私条款，我们将在本页面公布更新后的内容并标注最新生效日期。"],
+      ["8. 联系我们", "如果你对本隐私政策有任何疑问或建议，请发送邮件至 <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a>，我们将在收到后尽快回复。"]
+    ]
+  },
+  "en": {
+    badge: "PRIVACY POLICY",
+    title: "Privacy Policy",
+    meta: "App: Black Fog Archive · Effective Date: December 14, 2026",
+    sections: [
+      ["1. Zero Personal Data Collection", "Black Fog Archive is an offline-first interactive comic mystery and deduction app. We do not collect, store, sell, or transmit any personal information, gameplay telemetry, device identifiers, or analytics to any external server. No account creation or login is required."],
+      ["2. On-Device Storage Only", "Your custom inspector name, investigation progress, collected clues, solved mechanisms, murder board connections, case ratings, language choice, and audio settings are stored exclusively on your device inside Apple's iOS app sandbox. You may reset any single volume or all progress anytime in Settings → Reset Cases. Uninstalling the app automatically removes all local data."],
+      ["3. In-App Purchases (Apple StoreKit)", "Volume I is free forever. Additional volumes and the Season I Complete Pass are offered as optional one-time non-consumable purchases (no subscriptions). All billing and purchase verification are handled exclusively by Apple via the App Store and StoreKit 2. We never access or store your payment details or Apple Account credentials. You can restore purchases anytime on any device using the same Apple Account via Settings → Restore Purchases."],
+      ["4. Device Motion Sensor (Gyroscope)", "The app uses iOS CoreMotion sensors solely on-device in real time to drive subtle 2.5D parallax lighting effects. Motion data is processed strictly in memory for rendering and is never logged, saved, or transmitted."],
+      ["5. No Ads & No Third-Party Tracking", "Black Fog Archive contains zero advertisements, zero third-party analytics SDKs, and zero cross-app tracking."],
+      ["6. Children's Privacy", "Because we collect no personal data whatsoever, we do not knowingly collect personal information from anyone, including children."],
+      ["7. Changes to This Policy", "If future updates require changes to this Privacy Policy, we will post the revised version on this page with an updated effective date."],
+      ["8. Contact Us", "If you have any questions about this Privacy Policy, please contact us at <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a>."]
+    ]
+  },
+  "zh-Hant": {
+    badge: "PRIVACY POLICY · 隱私權政策",
+    title: "隱私權政策",
+    meta: "應用名稱：黑霧檔案（Black Fog Archive） · 生效與更新日期：2026年12月14日",
+    sections: [
+      ["1. 零個人資料收集承諾", "「黑霧檔案（Black Fog Archive）」是一款離線優先的互動漫畫破案解謎應用。我們不會收集、儲存、出售，亦不會向任何伺服器或第三方傳輸你的個人身分資訊、遊玩紀錄或裝置識別碼。本應用無需註冊或登入帳號。"],
+      ["2. 僅限本機儲存", "你自訂的探長姓名、各冊破案進度、已收集的證物線索、機關解謎狀態、推理牆連線、結案評級、語言與音效設定，皆僅保存在你裝置本機的 iOS 應用沙盒中。解除安裝後所有本機資料將由系統自動清除。"],
+      ["3. App 內購買（Apple StoreKit）", "第一冊永久免費，其餘卷宗與第一季完整版採一次性買斷制非消耗型內購（無訂閱）。所有付款與憑證驗證皆由 Apple 透過 App Store 與 StoreKit 2 獨立處理，我們無法存取或儲存你的付款資訊。換機或重裝後可於「設定 → 恢復購買」取回已購內容。"],
+      ["4. 裝置動態感測器（陀螺儀）", "僅在本機即時用於 2.5D 光影視差渲染效果，絕不記錄、儲存或上傳任何感測器資料。"],
+      ["5. 無廣告與無第三方追蹤", "本應用不含任何廣告 SDK、第三方統計分析 SDK 或跨 App 追蹤程式碼。"],
+      ["6. 聯絡我們", "如有任何隱私疑問，請來信 <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a>。"]
+    ]
+  },
+  "ja": {
+    badge: "PRIVACY POLICY · プライバシーポリシー",
+    title: "プライバシーポリシー",
+    meta: "アプリ名：黒霧ファイル（Black Fog Archive） · 発効日：2026年12月14日",
+    sections: [
+      ["1. 個人情報の非収集", "「黒霧ファイル（Black Fog Archive）」はオフライン完結型のインタラクティブ推理コミックアプリです。個人情報、プレイ履歴、端末識別子、解析データを収集・保存・販売・外部送信することは一切ありません。アカウント登録も不要です。"],
+      ["2. 端末内保存のみ", "カスタム警部名、捜査進捗、収集した証拠、ギミック解除状態、推理ボードの接続、評価、言語・音声設定はすべてお客様のiOS端末内のサンドボックスにのみ保存されます。アプリを削除するとローカルデータは自動的に消去されます。"],
+      ["3. App内課金（Apple StoreKit）", "第1巻は無料です。追加巻およびシーズン1完全版は買い切り型（サブスクリプションなし）のApp内課金として提供されます。決済処理はすべてAppleのApp StoreおよびStoreKit 2により安全に行われ、開発者が決済情報やApple Accountの認証情報を受け取ることはありません。「設定 → 購入を復元」からいつでも復元可能です。"],
+      ["4. モーションセンサーの利用", "タイトル画面などの2.5D視差エフェクト描画のみに端末内でリアルタイム使用され、記録や外部送信は一切行いません。"],
+      ["5. 広告・トラッキングなし", "広告SDK、サードパーティ解析SDK、クロスアプリトラッキングは一切含まれていません。"],
+      ["6. お問い合わせ", "プライバシーに関するご質問は <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a> までご連絡ください。"]
+    ]
+  },
+  "ko": {
+    badge: "PRIVACY POLICY · 개인정보 처리방침",
+    title: "개인정보 처리방침",
+    meta: "앱 이름: 검은 안개 파일 (Black Fog Archive) · 시행일: 2026년 12월 14일",
+    sections: [
+      ["1. 개인정보 미수집 원칙", "'검은 안개 파일(Black Fog Archive)'은 오프라인 우선 인터랙티브 추리 만화 앱입니다. 당사는 어떠한 개인정보, 플레이 기록, 기기 식별자 또는 분석 데이터도 수집, 저장, 판매하거나 외부 서버로 전송하지 않습니다. 회원가입이나 로그인이 필요하지 않습니다."],
+      ["2. 기기 내 로컬 저장", "사용자 지정 형사 이름, 사건 진행도, 수집한 증거, 장치 해제 상태, 추리 보드 연결, 평가, 언어 및 오디오 설정은 오직 사용자의 iOS 기기 샌드박스 내부에만 저장됩니다. 앱을 삭제하면 모든 로컬 데이터가 자동으로 삭제됩니다."],
+      ["3. 앱 내 구입 (Apple StoreKit)", "1권은 무료로 제공되며, 추가 권 및 시즌 1 전체 패스는 1회성 영구 소장 구매(구독 없음)입니다. 모든 결제와 영수증 검증은 Apple App Store 및 StoreKit 2를 통해 안전하게 처리되며, 당사는 결제 정보에 접근하지 않습니다. '설정 → 구매 복원'으로 언제든 복원할 수 있습니다."],
+      ["4. 동작 센서(자이로스코프)", "실시간 2.5D 시차 조명 효과 렌더링을 위해 기기 메모리 내에서만 사용되며 저장되거나 전송되지 않습니다."],
+      ["5. 광고 및 추적 없음", "광고 SDK, 제3자 분석 도구 및 앱 간 추적 기능이 전혀 포함되어 있지 않습니다."],
+      ["6. 문의하기", "개인정보 관련 문의는 <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a> 으로 연락해 주세요."]
+    ]
+  },
+  "fr": {
+    badge: "PRIVACY POLICY · CONFIDENTIALITÉ",
+    title: "Politique de confidentialité",
+    meta: "Application : Black Fog Archive · Date d'effet : 14 décembre 2026",
+    sections: [
+      ["1. Aucune collecte de données personnelles", "Black Fog Archive est une application de bande dessinée policière interactive conçue hors ligne. Nous ne collectons, ne stockons, ne vendons et ne transmettons aucune donnée personnelle, télémétrie ni identifiant d'appareil. Aucun compte n'est requis."],
+      ["2. Stockage strictement local", "Votre nom d'inspecteur personnalisé, votre progression, vos indices, vos déductions, ainsi que vos préférences de langue et d'audio restent exclusivement sur votre appareil iOS. La désinstallation supprime automatiquement toutes les données locales."],
+      ["3. Achats intégrés (Apple StoreKit)", "Le Volume I est gratuit. Les volumes suivants et le Pass Saison I sont des achats uniques non consommables (sans abonnement) gérés exclusivement par Apple via l'App Store et StoreKit 2. Vous pouvez restaurer vos achats à tout moment dans Réglages → Restaurer les achats."],
+      ["4. Capteurs de mouvement", "Le gyroscope est utilisé localement en temps réel uniquement pour les effets visuels de parallaxe 2.5D et n'est jamais enregistré ni transmis."],
+      ["5. Sans publicité ni suivi", "L'application ne contient aucune publicité, aucun SDK d'analyse tiers et aucun suivi inter-applications."],
+      ["6. Contact", "Pour toute question, écrivez-nous à <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a>."]
+    ]
+  },
+  "de": {
+    badge: "PRIVACY POLICY · DATENSCHUTZ",
+    title: "Datenschutzerklärung",
+    meta: "App: Black Fog Archive · Stand: 14. Dezember 2026",
+    sections: [
+      ["1. Keine Erhebung personenbezogener Daten", "Black Fog Archive ist eine offline-orientierte interaktive Krimi-Comic-App. Wir erheben, speichern, verkaufen oder übertragen keinerlei personenbezogene Daten, Nutzungsstatistiken oder Gerätekennungen. Ein Benutzerkonto ist nicht erforderlich."],
+      ["2. Ausschließlich lokale Speicherung", "Ihr individueller Ermittlername, Spielfortschritt, gesammelte Beweise, Lösungen sowie Sprach- und Audioeinstellungen werden ausschließlich lokal in der iOS-Sandbox Ihres Geräts gespeichert."],
+      ["3. In-App-Käufe (Apple StoreKit)", "Band I ist kostenlos. Weitere Bände und der Staffel-I-Komplettpass sind optionale Einmalkäufe (kein Abo), die ausschließlich über den Apple App Store und StoreKit 2 abgewickelt werden. Käufe lassen sich jederzeit unter Einstellungen → Käufe wiederherstellen reaktivieren."],
+      ["4. Bewegungssensoren", "Der Bewegungssensor wird ausschließlich lokal in Echtzeit für 2.5D-Parallax-Effekte verwendet und weder gespeichert noch übertragen."],
+      ["5. Keine Werbung & kein Tracking", "Die App enthält keine Werbung, keine Analyse-SDKs von Drittanbietern und kein App-übergreifendes Tracking."],
+      ["6. Kontakt", "Bei Fragen zum Datenschutz erreichen Sie uns unter <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a>."]
+    ]
+  },
+  "es": {
+    badge: "PRIVACY POLICY · PRIVACIDAD",
+    title: "Política de privacidad",
+    meta: "Aplicación: Black Fog Archive · Fecha de vigencia: 14 de diciembre de 2026",
+    sections: [
+      ["1. Cero recopilación de datos personales", "Black Fog Archive es una aplicación de cómic interactivo de misterio que funciona sin conexión. No recopilamos, almacenamos, vendemos ni transmitimos información personal, analíticas ni identificadores de dispositivo. No se requiere cuenta ni inicio de sesión."],
+      ["2. Almacenamiento solo en el dispositivo", "Tu nombre personalizado de inspector, el progreso de investigación, las pistas, deducciones y preferencias de idioma y audio se guardan exclusivamente en el almacenamiento local de tu dispositivo iOS."],
+      ["3. Compras dentro de la app (Apple StoreKit)", "El Volumen I es gratuito. Los volúmenes adicionales y el Pase Completo de la Temporada I son compras únicas no consumibles (sin suscripciones) procesadas exclusivamente por Apple mediante App Store y StoreKit 2. Puedes restaurar tus compras en cualquier momento desde Ajustes → Restaurar compras."],
+      ["4. Sensores de movimiento", "El giroscopio se utiliza únicamente en tiempo real en tu dispositivo para los efectos visuales de paralaje 2.5D y nunca se guarda ni se envía."],
+      ["5. Sin anuncios ni rastreo", "La aplicación no incluye publicidad, SDKs de analítica de terceros ni seguimiento entre aplicaciones."],
+      ["6. Contacto", "Si tienes preguntas sobre privacidad, escríbenos a <a href='mailto:lee-l@qq.com'>lee-l@qq.com</a>."]
+    ]
+  }
+};
+
+function detectLang() {
+  const params = new URLSearchParams(location.search);
+  const q = params.get("lang");
+  if (q && COPY[q]) return q;
+  const nav = (navigator.language || "en").toLowerCase();
+  if (nav.startsWith("zh")) {
+    return (nav.includes("tw") || nav.includes("hk") || nav.includes("hant")) ? "zh-Hant" : "zh-Hans";
+  }
+  if (nav.startsWith("ja")) return "ja";
+  if (nav.startsWith("ko")) return "ko";
+  if (nav.startsWith("fr")) return "fr";
+  if (nav.startsWith("de")) return "de";
+  if (nav.startsWith("es")) return "es";
+  return "en";
+}
+
+function render(lang) {
+  const data = COPY[lang] || COPY["en"];
+  document.documentElement.lang = lang;
+  const el = document.getElementById("content");
+  el.innerHTML =
+    `<div class="badge">${data.badge}</div>` +
+    `<h1>${data.title}</h1>` +
+    `<div class="meta">${data.meta}</div>` +
+    data.sections.map(([h, p]) => `<h2>${h}</h2><p>${p}</p>`).join("");
+  document.querySelectorAll("#langBar button").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === lang);
+  });
+}
+
+document.getElementById("langBar").addEventListener("click", e => {
+  if (e.target.dataset.lang) render(e.target.dataset.lang);
+});
+render(detectLang());
+</script>
+</body>
+</html>
